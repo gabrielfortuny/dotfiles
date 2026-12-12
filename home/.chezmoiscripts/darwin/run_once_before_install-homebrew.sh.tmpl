@@ -1,5 +1,5 @@
 #!/bin/sh
-set -e
+set -eu
 
 # Check for Xcode CLT
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -7,11 +7,11 @@ if ! xcode-select -p >/dev/null 2>&1; then
   exit 1
 fi
 
+{{ template "homebrew.sh" . }}
 # Install Homebrew if missing
 if ! command -v brew >/dev/null 2>&1; then
   echo "Installing Homebrew..."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+  /bin/bash -c "$installer"
 fi
-
-# Ensure Homebrew is added to PATH before installing packages
-eval "$(brew shellenv)"
+command -v brew >/dev/null
